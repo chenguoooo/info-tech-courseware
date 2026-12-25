@@ -1,0 +1,4022 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据及其特征 · 粤教版必修1 1.1.1</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+:root{
+  --blue:#1E6FD9; --blue-d:#144E9C; --blue-l:#E8F0FE;
+  --ink:#0F1B2D; --ink-2:#22324A;
+  --orange:#FF7A18; --orange-l:#FFF1E6;
+  --bg:#F5F7FA; --card:#FFFFFF;
+  --line:#E3E9F2; --muted:#5B6B80; --muted-2:#8595A8;
+  --ok:#12A05B; --ok-l:#E7F7EF; --bad:#D93A2B; --bad-l:#FDECEA; --warn:#E8A317; --warn-l:#FEF6E4;
+  --r:16px; --shadow:0 10px 30px rgba(15,27,45,.07); --shadow-s:0 4px 14px rgba(15,27,45,.06);
+  --mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  font-weight:400; line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(900px 420px at 82% -8%, rgba(30,111,217,.12), transparent 70%),
+    radial-gradient(700px 380px at 4% 8%, rgba(255,122,24,.09), transparent 72%),
+    linear-gradient(180deg,#F7F9FC 0%,#F5F7FA 40%,#F4F6FA 100%);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+  background-image:linear-gradient(rgba(15,27,45,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(15,27,45,.045) 1px,transparent 1px);
+  background-size:44px 44px; mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%);
+}
+.wrap{position:relative; z-index:1}
+a{color:var(--blue); text-decoration:none}
+button{font-family:inherit}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:sticky; top:0; z-index:60; backdrop-filter:blur(14px);
+  background:rgba(255,255,255,.86); border-bottom:1px solid var(--line);
+}
+.topbar .inner{max-width:1180px; margin:0 auto; padding:10px 24px; display:flex; align-items:center; gap:18px}
+.brand{display:flex; align-items:center; gap:10px; min-width:0}
+.brand .mark{
+  width:32px;height:32px;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--blue),#3E93F5); color:#fff; font-weight:900; font-size:15px;
+  display:flex;align-items:center;justify-content:center; box-shadow:0 6px 14px rgba(30,111,217,.28);
+}
+.brand .txt{min-width:0}
+.brand .t1{font-weight:700; font-size:15px; letter-spacing:.2px; white-space:nowrap}
+.brand .t2{font-size:11.5px; color:var(--muted-2); letter-spacing:.3px; white-space:nowrap}
+.navchain{display:flex; align-items:center; gap:6px; margin-left:auto; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none}
+.navchain::-webkit-scrollbar{display:none}
+.navchain a{
+  font-size:12.5px; color:var(--muted); padding:6px 11px; border-radius:999px; border:1px solid transparent;
+  white-space:nowrap; transition:.22s;
+}
+.navchain a:hover{color:var(--blue); background:var(--blue-l)}
+.navchain a.on{color:#fff; background:var(--blue); border-color:var(--blue); box-shadow:0 6px 14px rgba(30,111,217,.25)}
+.navchain a.on b{color:#fff}
+.navchain a b{font-weight:700; color:var(--blue-d); margin-right:3px}
+.topbar .acts{display:flex; gap:8px; margin-left:6px}
+.btn{
+  border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer;
+  padding:8px 14px; border-radius:10px; font-size:13px; font-weight:600; display:inline-flex; align-items:center; gap:6px;
+  transition:.2s; white-space:nowrap;
+}
+.btn:hover{border-color:#C9D8EE; box-shadow:var(--shadow-s); transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--blue),#3E93F5); color:#fff; border-color:transparent; box-shadow:0 8px 18px rgba(30,111,217,.28)}
+.btn.orange{background:linear-gradient(135deg,#FF8A34,var(--orange)); color:#fff; border-color:transparent; box-shadow:0 8px 18px rgba(255,122,24,.28)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:6px 10px; font-size:12px; border-radius:8px}
+.progress{position:fixed; top:0; left:0; height:2.5px; width:0; z-index:70; background:linear-gradient(90deg,var(--blue),var(--orange)); transition:width .1s linear}
+
+/* ---------- 通用区块 ---------- */
+main{max-width:1180px; margin:0 auto; padding:0 24px 90px; position:relative; z-index:1}
+.sec{margin:26px 0; background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:34px 34px 30px; scroll-margin-top:82px}
+.sec-head{display:flex; align-items:flex-start; gap:14px; margin-bottom:8px}
+.no{
+  flex:0 0 auto; width:36px;height:36px;border-radius:11px; display:flex;align-items:center;justify-content:center;
+  font-weight:900; font-size:15px; color:#fff; background:linear-gradient(135deg,var(--blue),#3E93F5);
+  box-shadow:0 8px 16px rgba(30,111,217,.26);
+}
+.no.o{background:linear-gradient(135deg,#FF8A34,var(--orange)); box-shadow:0 8px 16px rgba(255,122,24,.26)}
+.sec-head h2{margin:0; font-size:23px; letter-spacing:.2px; line-height:1.35}
+.sec-head .sub{font-size:13px; color:var(--muted-2); margin-top:2px}
+.sec-title-underline{width:56px;height:3px;border-radius:2px;background:var(--orange);margin:10px 0 22px}
+h3{font-size:16.5px; margin:22px 0 10px; color:var(--ink-2)}
+p{margin:10px 0}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.hl{background:linear-gradient(180deg,transparent 62%,rgba(255,122,24,.28) 62%); font-weight:700}
+.kw{color:var(--blue-d); font-weight:700}
+.mono{font-family:var(--mono)}
+.grid2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px}
+.grid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+.grid4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--blue-l);color:var(--blue-d)}
+.tag.o{background:var(--orange-l);color:#B4500A}
+.tag.g{background:var(--ok-l);color:#0B6B3E}
+.tag.r{background:var(--bad-l);color:#A32318}
+
+.reveal{opacity:0; transform:translateY(18px); transition:opacity .6s cubic-bezier(.2,.7,.3,1), transform .6s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1; transform:none}
+
+/* ---------- Hero ---------- */
+.hero{padding:44px 0 6px}
+.eyebrow{display:flex; align-items:center; gap:10px; font-size:12.5px; color:var(--muted); letter-spacing:.4px}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.hero h1{
+  font-size:52px; line-height:1.15; margin:14px 0 6px; letter-spacing:-.5px; font-weight:900;
+  background:linear-gradient(120deg,#0F1B2D 20%,#1E6FD9 78%); -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero .lead{font-size:16.5px; color:var(--ink-2); max-width:760px; margin:12px 0 20px}
+.mainq{
+  display:flex; gap:16px; align-items:flex-start; padding:20px 22px; border-radius:14px;
+  background:linear-gradient(135deg,rgba(30,111,217,.07),rgba(255,122,24,.07)); border:1px solid #DCE7F7;
+}
+.mainq .badge{flex:0 0 auto; font-size:11.5px; font-weight:800; letter-spacing:1px; color:#fff; background:var(--ink); padding:4px 9px; border-radius:6px; margin-top:3px}
+.mainq .q{font-size:17px; font-weight:700; line-height:1.6}
+.mainq .hint{font-size:12.5px; color:var(--muted); margin-top:6px}
+.chips{display:flex; flex-wrap:wrap; gap:9px; margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:13.5px;font-weight:600;box-shadow:var(--shadow-s)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--blue); display:block}
+.chip:nth-child(2) i{background:var(--orange)}
+.chip:nth-child(3) i{background:#12A05B}
+.chip:nth-child(4) i{background:#8B5CF6}
+
+/* ---------- 交互通用面板 ---------- */
+.lab{background:linear-gradient(180deg,#FBFCFE,#F7F9FD); border:1px solid #E6EDF8; border-radius:14px; padding:20px 20px 18px; margin:16px 0}
+.lab-head{display:flex; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap}
+.lab-head .t{font-weight:800; font-size:14.5px}
+.lab-head .s{font-size:12.5px; color:var(--muted-2)}
+.tabs{display:inline-flex; gap:6px; padding:4px; background:#EEF3FA; border-radius:10px; flex-wrap:wrap}
+.tabs button{border:0; background:transparent; padding:7px 13px; border-radius:8px; font-size:13px; font-weight:600; color:var(--muted); cursor:pointer; transition:.2s}
+.tabs button.on{background:#fff; color:var(--blue-d); box-shadow:0 2px 8px rgba(15,27,45,.09)}
+.tabs button:hover{color:var(--blue-d)}
+.inline-note{font-size:12.5px; color:var(--muted); display:flex; gap:7px; align-items:flex-start; margin-top:10px; line-height:1.6}
+.inline-note b{color:var(--ink-2)}
+.edge{display:flex; gap:12px; padding:14px 16px; border-radius:12px; background:var(--orange-l); border-left:3px solid var(--orange); font-size:13.5px; color:#7A3A05; margin-top:16px; line-height:1.7}
+.edge b{color:#8A3B00}
+.concl{display:flex; gap:12px; padding:15px 17px; border-radius:12px; background:var(--ok-l); border-left:3px solid var(--ok); font-size:14px; color:#0B5133; margin-top:16px; line-height:1.75}
+.concl b{color:#08472C}
+
+/* 记录器 */
+.rec-table{width:100%; border-collapse:collapse; margin-top:6px; font-size:13.5px}
+.rec-table th,.rec-table td{padding:9px 10px; text-align:left; border-bottom:1px dashed #E6EDF8}
+.rec-table th{font-size:12px; color:var(--muted-2); font-weight:600; letter-spacing:.5px; background:transparent}
+.rec-table td:first-child{color:var(--muted); width:96px}
+.rec-table td:last-child{font-weight:700}
+.rec-row{opacity:0; transform:translateX(-8px); animation:rowIn .45s forwards}
+@keyframes rowIn{to{opacity:1; transform:none}}
+.bitstr{
+  font-family:var(--mono); font-size:12.5px; letter-spacing:.5px; color:var(--blue-d); word-break:break-all;
+  background:#fff; border:1px solid #E6EDF8; border-radius:8px; padding:10px 12px; line-height:1.9;
+}
+.bitstr .z{color:#9FB0C6}
+
+/* 进制转换 */
+.bin-input-row{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.num-input{
+  width:132px; padding:11px 14px; font-size:22px; font-weight:800; font-family:var(--mono); color:var(--ink);
+  border:1.5px solid #D8E2F2; border-radius:11px; background:#fff; outline:none; transition:.2s;
+}
+.num-input:focus{border-color:var(--blue); box-shadow:0 0 0 4px rgba(30,111,217,.12)}
+.bits{display:flex; gap:8px; margin:18px 0 8px; flex-wrap:wrap}
+.bit{
+  width:54px; border-radius:11px; background:#fff; border:1.5px solid #DFE8F6; text-align:center; overflow:hidden;
+  transition:transform .35s cubic-bezier(.2,.8,.3,1.4), box-shadow .3s, border-color .3s, background .3s;
+}
+.bit .v{font-family:var(--mono); font-size:24px; font-weight:800; padding:8px 0 2px; color:#9FB0C6; transition:.25s}
+.bit .w{font-size:10.5px; color:var(--muted-2); padding-bottom:7px; letter-spacing:.3px}
+.bit.on{border-color:var(--blue); background:linear-gradient(180deg,#F2F7FF,#E8F0FE); box-shadow:0 8px 18px rgba(30,111,217,.16); transform:translateY(-3px)}
+.bit.on .v{color:var(--blue)}
+.bit.on .w{color:var(--blue-d)}
+.bit.flip{animation:flip .45s}
+@keyframes flip{0%{transform:rotateX(0)}45%{transform:rotateX(88deg)}100%{transform:rotateX(0)}}
+.sumline{font-family:var(--mono); font-size:13px; color:var(--muted); margin-top:4px; word-break:break-all}
+.sumline b{color:var(--orange); font-weight:800}
+.charbox{display:flex; gap:10px; margin-top:8px; flex-wrap:wrap}
+.chipbit{padding:8px 12px; border-radius:10px; background:#fff; border:1px solid #E6EDF8; font-size:12.5px; display:flex; gap:8px; align-items:center}
+.chipbit .c{font-family:var(--mono); font-weight:800; color:var(--ink); font-size:15px}
+.chipbit .b{font-family:var(--mono); color:var(--blue-d); letter-spacing:.5px}
+
+/* 语义性 */
+.sem{display:grid; grid-template-columns:220px 1fr; gap:22px; align-items:center}
+.sem-num{
+  text-align:center; padding:26px 10px; border-radius:16px; background:linear-gradient(160deg,#0F1B2D,#1E3A5F); color:#fff;
+  box-shadow:0 16px 30px rgba(15,27,45,.24); position:relative; overflow:hidden;
+}
+.sem-num::after{content:""; position:absolute; inset:0; background:radial-gradient(220px 90px at 50% 0%,rgba(62,147,245,.5),transparent 70%)}
+.sem-num .big{font-size:46px; font-weight:900; font-family:var(--mono); letter-spacing:1px; position:relative}
+.sem-num .cap{font-size:12px; color:#A9BDD6; letter-spacing:2px; margin-top:4px; position:relative}
+.sem-cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.sem-card{
+  padding:14px 15px; border-radius:12px; border:1.5px solid #E6EDF8; background:#fff; cursor:pointer; transition:.24s;
+}
+.sem-card:hover{border-color:#C6D8F2; transform:translateY(-2px); box-shadow:var(--shadow-s)}
+.sem-card.on{border-color:var(--blue); background:linear-gradient(180deg,#F6FAFF,#EDF4FE); box-shadow:0 10px 22px rgba(30,111,217,.14)}
+.sem-card .k{font-size:12px; color:var(--muted-2); display:flex; gap:6px; align-items:center}
+.sem-card .d{font-size:14.5px; font-weight:700; margin-top:5px; line-height:1.5}
+.sem-card .s{font-size:11.5px; color:var(--muted-2); margin-top:2px}
+.sem-card.on .d{color:var(--blue-d)}
+.semread{
+  margin-top:14px; padding:13px 16px; border-radius:12px; background:#fff; border:1px dashed #CFDCEF;
+  font-size:13.5px; color:var(--ink-2); min-height:52px; line-height:1.7;
+}
+.semread b{color:var(--orange)}
+
+/* 分散性 */
+.converge{position:relative; height:330px}
+.converge svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
+.cv-node{
+  position:absolute; width:150px; padding:10px 12px; border-radius:12px; background:#fff; border:1.5px solid #E1E9F5;
+  box-shadow:var(--shadow-s); cursor:pointer; transition:.26s; font-size:12.5px;
+}
+.cv-node:hover{border-color:#BFD4EE; transform:translateY(-2px)}
+.cv-node .n{font-weight:800; font-size:13px; display:flex; align-items:center; gap:6px}
+.cv-node .d{color:var(--muted); font-size:11.5px; margin-top:2px; line-height:1.45}
+.cv-node .st{position:absolute; top:8px; right:10px; font-size:10.5px; font-weight:800; color:var(--muted-2); letter-spacing:.5px}
+.cv-node.got{border-color:var(--blue); background:linear-gradient(180deg,#F7FBFF,#EDF4FE)}
+.cv-node.got .st{color:var(--blue)}
+.cv-node.off{opacity:.55; filter:grayscale(.6)}
+.cv-center{
+  position:absolute; left:50%; top:52%; transform:translate(-50%,-50%); width:210px; padding:16px 16px 14px; border-radius:14px;
+  background:linear-gradient(160deg,#0F1B2D,#17304F); color:#fff; box-shadow:0 18px 34px rgba(15,27,45,.28); text-align:center;
+}
+.cv-center .h{font-size:12px; color:#A9BDD6; letter-spacing:1.5px}
+.cv-center .v{font-size:15px; font-weight:800; margin-top:4px; line-height:1.4}
+.cv-center .cnt{font-family:var(--mono); font-size:26px; font-weight:900; color:#6EC1FF; margin-top:6px}
+.cv-center .miss{font-size:11.5px; color:#FFB27A; margin-top:6px; min-height:16px}
+.cv-actions{display:flex; gap:9px; flex-wrap:wrap; margin-top:10px}
+.flowline{stroke:var(--blue); stroke-width:2; fill:none; stroke-dasharray:6 7; opacity:.25; transition:opacity .4s}
+.flowline.on{opacity:1; animation:dash 1.1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-26}}
+.cv-pulse{fill:var(--orange); opacity:0}
+.cv-pulse.go{animation:pulse var(--dur,2.4s) linear infinite}
+@keyframes pulse{0%{opacity:0}12%{opacity:1}88%{opacity:1}100%{opacity:0}}
+
+/* 多样性 */
+.media-stage{background:#fff; border:1px solid #E6EDF8; border-radius:12px; padding:18px; min-height:236px; display:flex; flex-direction:column; justify-content:center}
+.media-demo{display:flex; gap:20px; align-items:center; flex-wrap:wrap}
+.media-canvas{border-radius:10px; background:#0F1B2D; box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.media-side{flex:1 1 240px; min-width:0}
+.media-side .k{font-size:12.5px; color:var(--muted-2); letter-spacing:.5px}
+.media-side .v{font-size:15px; font-weight:700; margin-top:4px; line-height:1.6}
+.typer{font-family:var(--mono); font-size:16px; font-weight:700; color:var(--ink); min-height:28px}
+.typer .car{display:inline-block; width:9px; height:19px; background:var(--orange); vertical-align:-3px; animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.counter{font-family:var(--mono); font-size:44px; font-weight:900; color:var(--blue); letter-spacing:-1px}
+.pixelhint{font-family:var(--mono); font-size:11.5px; color:#7FD1FF; letter-spacing:1px; word-break:break-all; max-width:300px; line-height:1.7}
+
+/* 小结 */
+.sum-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:10px}
+.sum-card{padding:20px 20px 18px; border-radius:14px; border:1px solid var(--line); background:linear-gradient(180deg,#fff,#FAFCFF); position:relative; overflow:hidden}
+.sum-card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--blue)}
+.sum-card:nth-child(2)::before{background:var(--orange)}
+.sum-card:nth-child(3)::before{background:#12A05B}
+.sum-card:nth-child(4)::before{background:#8B5CF6}
+.sum-card .h{font-size:15.5px; font-weight:800; display:flex; align-items:center; gap:8px}
+.sum-card .h span{font-size:11.5px; font-weight:700; color:var(--muted-2)}
+.sum-card .p{font-size:13.5px; color:var(--ink-2); margin-top:8px; line-height:1.7}
+.sum-card .w{font-size:12.5px; color:#8E4A3F; background:#FDF4F2; border-radius:8px; padding:8px 10px; margin-top:10px; line-height:1.6}
+
+/* ---------- 课堂练习（教师面板） ---------- */
+.prac-head{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.prac-state{font-size:12.5px; color:var(--muted)}
+#teacherPanel{display:none}
+#teacherPanel.on{display:block}
+.prac-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:20px; margin-top:16px}
+.qr-box{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; text-align:center}
+.qr-box .svgwrap svg{width:168px; height:168px; display:block; margin:0 auto}
+.qr-box .code{font-family:var(--mono); font-size:12px; color:var(--muted); margin-top:8px; word-break:break-all}
+.link-row{display:flex; gap:8px; margin-top:10px}
+.link-input{flex:1; min-width:0; padding:9px 11px; border:1px solid var(--line); border-radius:9px; font-size:12px; color:var(--muted); background:#FAFCFF; font-family:var(--mono)}
+.stat-row{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:12px}
+.stat{background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px}
+.stat .k{font-size:11.5px; color:var(--muted-2); letter-spacing:.5px}
+.stat .v{font-size:24px; font-weight:900; font-family:var(--mono); color:var(--blue); line-height:1.3}
+.stat .v small{font-size:12px; font-weight:600; color:var(--muted)}
+
+ol.qlist{margin:0; padding-left:20px; font-size:13px; color:var(--ink-2); line-height:1.75}
+ol.qlist li{margin:7px 0}
+ol.qlist li b{font-weight:700}
+ol.qlist li em{font-style:normal; color:var(--muted-2); font-size:11.5px; margin-left:4px}
+
+/* ---------- 看板 ---------- */
+.dash{
+  position:fixed; inset:0; z-index:90; display:none; padding:22px;
+  background:rgba(9,17,29,.55); backdrop-filter:blur(6px);
+}
+.dash.on{display:block; animation:fadeIn .25s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.dash-inner{
+  max-width:1180px; height:100%; margin:0 auto; background:#F5F7FA; border-radius:18px; overflow:hidden;
+  display:flex; flex-direction:column; box-shadow:0 30px 80px rgba(0,0,0,.4);
+}
+.dash-top{display:flex; align-items:center; gap:14px; padding:16px 22px; background:#fff; border-bottom:1px solid var(--line); flex-wrap:wrap}
+.dash-top .t{font-weight:800; font-size:16px}
+.dash-top .live{display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--muted)}
+.dash-top .live i{width:8px;height:8px;border-radius:50%;background:#B9C6D6}
+.dash-top .live.on i{background:#12A05B; box-shadow:0 0 0 4px rgba(18,160,91,.18); animation:blinkLive 1.6s infinite}
+@keyframes blinkLive{50%{opacity:.45}}
+.dash-body{flex:1; overflow:auto; padding:18px 22px 28px}
+.dash-sec{margin-bottom:18px}
+.dash-sec .h{font-size:13px; font-weight:800; letter-spacing:.5px; color:var(--ink-2); margin-bottom:10px; display:flex; align-items:center; gap:8px}
+.dash-sec .h span{font-size:11.5px; font-weight:500; color:var(--muted-2)}
+.qbar{background:#fff; border:1px solid var(--line); border-radius:12px; padding:13px 16px; margin-bottom:10px}
+.qbar .top{display:flex; align-items:center; gap:10px; font-size:13px; margin-bottom:8px; flex-wrap:wrap}
+.qbar .top .q{font-weight:700; flex:1; min-width:200px}
+.qbar .top .rate{font-family:var(--mono); font-weight:900; font-size:15px}
+.qbar .track{height:9px; border-radius:6px; background:#EDF2F9; overflow:hidden}
+.qbar .fill{height:100%; width:0; border-radius:6px; transition:width .6s cubic-bezier(.2,.8,.3,1)}
+.qbar .opts{display:flex; gap:6px; margin-top:9px; flex-wrap:wrap}
+.optpill{font-size:11.5px; padding:3px 9px; border-radius:999px; background:#F1F5FB; color:var(--muted); font-family:var(--mono)}
+.optpill.ans{background:var(--ok-l); color:#0B6B3E; font-weight:700}
+.optpill.pick{background:var(--bad-l); color:#A32318}
+.roster{background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden}
+.roster table{width:100%; border-collapse:collapse; font-size:13px}
+.roster th,.roster td{padding:9px 14px; text-align:left; border-bottom:1px solid #F0F4FA}
+.roster th{font-size:11.5px; color:var(--muted-2); font-weight:600; background:#FAFCFF}
+.roster td.nm{font-weight:700}
+.roster td.sc{font-family:var(--mono); font-weight:800}
+.empty{padding:26px; text-align:center; color:var(--muted-2); font-size:13px}
+textarea.paste{width:100%; min-height:74px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font-family:var(--mono); font-size:12px; resize:vertical; outline:none}
+textarea.paste:focus{border-color:var(--blue)}
+
+/* ---------- 学生端 ---------- */
+#studentView{display:none}
+body.student main, body.student .topbar{display:none}
+body.student #studentView{display:block; position:relative; z-index:2; max-width:760px; margin:0 auto; padding:26px 18px 60px}
+.stu-card{background:#fff; border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:22px 22px 20px; margin-bottom:16px}
+.stu-title{font-size:21px; font-weight:900; margin:0 0 4px}
+.stu-sub{font-size:13px; color:var(--muted)}
+.field{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+.field input{flex:1 1 150px; min-width:0; padding:11px 13px; border:1.5px solid #DCE5F3; border-radius:10px; font-size:14px; outline:none; background:#fff}
+.field input:focus{border-color:var(--blue); box-shadow:0 0 0 4px rgba(30,111,217,.12)}
+.q-card{background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-bottom:12px}
+.q-card .qh{display:flex; gap:10px; font-size:14.5px; font-weight:700; line-height:1.65}
+.q-card .qi{flex:0 0 auto; width:24px; height:24px; border-radius:7px; background:var(--blue-l); color:var(--blue-d); font-size:12px; font-weight:900; display:flex; align-items:center; justify-content:center; margin-top:1px}
+.q-opts{margin-top:12px; display:grid; gap:8px}
+.q-opt{display:flex; gap:10px; align-items:flex-start; padding:11px 13px; border:1.5px solid #E4EBF6; border-radius:10px; cursor:pointer; font-size:14px; transition:.18s; background:#fff}
+.q-opt:hover{border-color:#C3D6F0; background:#FBFDFF}
+.q-opt.sel{border-color:var(--blue); background:var(--blue-l)}
+.q-opt .k{flex:0 0 auto; width:20px; height:20px; border-radius:50%; border:1.5px solid #BFCFE4; display:flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:800; color:var(--muted); margin-top:2px}
+.q-opt.sel .k{background:var(--blue); border-color:var(--blue); color:#fff}
+.q-opt.right{border-color:var(--ok); background:var(--ok-l)}
+.q-opt.wrong{border-color:var(--bad); background:var(--bad-l)}
+.q-why{margin-top:10px; font-size:12.5px; color:var(--muted); background:#F7FAFF; border-radius:9px; padding:10px 12px; line-height:1.7; display:none}
+.q-why.on{display:block}
+.q-why b{color:var(--ink-2)}
+.submitbar{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:6px}
+.submitbar .tip{font-size:12.5px; color:var(--muted)}
+.result-hero{text-align:center; padding:8px 0 4px}
+.result-score{font-size:56px; font-weight:900; font-family:var(--mono); line-height:1.1; background:linear-gradient(120deg,#1E6FD9,#12A05B); -webkit-background-clip:text; background-clip:text; color:transparent}
+.subcode{font-family:var(--mono); font-size:11.5px; word-break:break-all; background:#F5F8FD; border:1px dashed #D4E0F0; border-radius:8px; padding:9px 10px; color:var(--muted); margin-top:6px}
+
+/* toast */
+#toast{position:fixed; left:50%; bottom:34px; transform:translate(-50%,20px); z-index:120; display:flex; flex-direction:column; gap:8px; align-items:center; pointer-events:none}
+.toast{background:rgba(15,27,45,.94); color:#fff; font-size:13px; padding:10px 16px; border-radius:10px; box-shadow:0 12px 30px rgba(0,0,0,.3); opacity:0; transform:translateY(8px); transition:.3s}
+.toast.on{opacity:1; transform:none}
+
+@media (max-width:700px){
+  .topbar .inner{padding:8px 12px; gap:8px}
+  .brand .t2{display:none}
+  .brand .t1{font-size:13.5px}
+  .brand .mark{width:27px;height:27px;font-size:13px;border-radius:8px}
+  .topbar .acts{margin-left:auto}
+  .btn.sm{padding:6px 9px; font-size:11.5px}
+  .converge{height:auto; display:flex; flex-direction:column; gap:9px; min-height:0}
+  .converge svg{display:none}
+  .cv-node{position:relative!important; width:auto; left:auto!important; right:auto!important; top:auto!important; bottom:auto!important}
+  .cv-center{position:relative!important; transform:none; left:auto!important; top:auto!important; width:auto; order:-1; margin-bottom:4px}
+  .sem-num .big{font-size:38px}
+  .media-demo{gap:14px}
+}
+@media print{ .reveal{opacity:1!important; transform:none!important} .topbar{position:static} }
+@media (max-width:900px){
+  .hero h1{font-size:36px}
+  .grid2,.grid3,.grid4,.prac-grid,.sem,.sum-grid{grid-template-columns:1fr}
+  .sec{padding:24px 18px}
+  .navchain{display:none}
+  .sem-cards{grid-template-columns:1fr}
+  .converge{height:auto; min-height:420px}
+  .bits{gap:5px}
+  .bit{width:38px}
+  .bit .v{font-size:19px}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="inner">
+    <div class="brand">
+      <div class="mark">数</div>
+      <div class="txt">
+        <div class="t1">数据及其特征</div>
+        <div class="t2">粤教版（2019）必修1 · 1.1.1</div>
+      </div>
+    </div>
+    <nav class="navchain" id="navchain">
+      <a href="#s1" data-t="s1"><b>①</b>什么是数据</a>
+      <a href="#s2" data-t="s2"><b>②</b>二进制</a>
+      <a href="#s3" data-t="s3"><b>③</b>语义性</a>
+      <a href="#s4" data-t="s4"><b>④</b>分散性</a>
+      <a href="#s5" data-t="s5"><b>⑤</b>多样性</a>
+      <a href="#s6" data-t="s6"><b>⑥</b>小结</a>
+      <a href="#s7" data-t="s7"><b>⑦</b>课堂练习</a>
+    </nav>
+    <div class="acts">
+      <button class="btn sm" id="btnDashTop">课堂看板</button>
+      <button class="btn sm orange" id="btnGoPractice">课堂练习</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span>第一章 数据与信息 · 第 1 课时 · 45 分钟</div>
+    <h1>数据及其特征</h1>
+    <p class="lead">手机拍下的一张照片、体温计上的一个读数、食堂刷卡时的一声"滴"——它们看起来毫不相干，但在计算机眼里，都是同一种东西。</p>
+    <div class="mainq">
+      <div class="badge">主线</div>
+      <div>
+        <div class="q">为什么计算机能"读懂"一张照片，却读不懂孤零零的一个"38.5"？</div>
+        <div class="hint">这一节课的四把钥匙：被记录 → 存成 0/1 → 有语境 → 能汇聚、能被感知。</div>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="chip"><i></i>二进制</span>
+      <span class="chip"><i></i>语义性</span>
+      <span class="chip"><i></i>分散性</span>
+      <span class="chip"><i></i>多样性与感知性</span>
+    </div>
+  </section>
+
+  <!-- ===== ① 什么是数据 ===== -->
+  <section class="sec reveal" id="s1">
+    <div class="sec-head">
+      <div class="no">①</div>
+      <div>
+        <h2>先看清：数据到底是什么</h2>
+        <div class="sub">数据是对客观事物属性的记录</div>
+      </div>
+    </div>
+    <div class="sec-title-underline"></div>
+
+    <p>我们身边的事物都有属性：一位同学有姓名、身高、体温；一间教室有面积、温度、人数。把这些属性<span class="hl">用符号记录下来</span>，记录的结果就是<span class="kw">数据</span>。</p>
+    <p class="muted small">换个说法：数据是现实世界在符号世界里的"影子"——它可以是数字，也可以是文字、图形、声音、视频。</p>
+
+    <div class="lab">
+      <div class="lab-head">
+        <div class="t">动手：把事物变成一条记录</div>
+        <div class="s">点选对象，看属性怎么被记录成符号</div>
+        <div class="tabs" id="recTabs" style="margin-left:auto">
+          <button class="on" data-k="stu">一位同学</button>
+          <button data-k="room">一间教室</button>
+          <button data-k="fit">一次体测</button>
+        </div>
+      </div>
+      <table class="rec-table">
+        <thead><tr><th>属性</th><th>记录下来的值</th></tr></thead>
+        <tbody id="recBody"></tbody>
+      </table>
+      <div class="cv-actions">
+        <button class="btn sm" id="btnRecBits">看看计算机看到的它</button>
+      </div>
+      <div id="recBits" style="display:none; margin-top:12px">
+        <div class="bitstr" id="recBitsBox"></div>
+        <div class="inline-note"><span>▸</span><div>同一张表，到了计算机里就变成了一长串 <b>0 和 1</b>。为什么？下一节拆给你看。</div></div>
+      </div>
+    </div>
+
+    <div class="concl"><span>✔</span><div><b>结论：</b>数据是对客观事物属性的记录，是信息的表现形式。记录用的符号可以是数字，也可以是文字、图形、声音、视频——<b>数据不等于数字</b>。</div></div>
+    <div class="edge"><span>⚠</span><div><b>易错点：</b>很多同学把"数据"等同于"表格里的数字"。一张照片、一段录音、一串坐标，都是数据；反过来，孤零零的数字如果不知道它记的是谁的什么属性，也很难称为有用的数据。</div></div>
+  </section>
+
+  <!-- ===== ② 二进制 ===== -->
+  <section class="sec reveal" id="s2">
+    <div class="sec-head">
+      <div class="no">②</div>
+      <div>
+        <h2>特征一：二进制</h2>
+        <div class="sub">计算机只认"通"与"断"，于是把一切都写成 0 和 1</div>
+      </div>
+    </div>
+    <div class="sec-title-underline"></div>
+
+    <p>计算机内部的电子元件只有两种稳定状态：通电与断电。用 <span class="mono">1</span> 和 <span class="mono">0</span> 表示这两种状态，就能把任何数据记下来——这就是<span class="kw">二进制</span>。所以，无论原始数据是数字、文字还是图像，进入计算机后都会被转换成二进制编码。</p>
+
+    <div class="lab">
+      <div class="lab-head">
+        <div class="t">动手：把十进制数写成 8 位二进制</div>
+        <div class="s">输入 0–255 之间的整数，或点教材例题</div>
+      </div>
+      <div class="bin-input-row">
+        <input class="num-input" id="binInput" type="number" min="0" max="255" value="180" inputmode="numeric">
+        <span class="muted small">→ 二进制</span>
+        <div style="margin-left:auto; display:flex; gap:8px; flex-wrap:wrap">
+          <button class="btn sm" data-preset="180">教材例：180</button>
+          <button class="btn sm" data-preset="65">65（字母 A）</button>
+          <button class="btn sm" data-preset="255">255</button>
+        </div>
+      </div>
+      <div class="bits" id="bits"></div>
+      <div class="sumline" id="sumline"></div>
+      <div class="inline-note"><span>▸</span><div>每一位的"权重"从右到左依次是 1、2、4、8…；把亮起（为 1）位的权重相加，就回到十进制。</div></div>
+
+      <h3 style="margin-top:22px">文字呢？文字也有编码表</h3>
+      <p class="small muted" style="margin-top:0">每个字符在编码表里都对应一个编号，编号再写成二进制。字母 <span class="mono">c</span> 的 ASCII 编码是 <span class="mono">01100011</span>，<span class="mono">m</span> 的是 <span class="mono">01101101</span>，那么 <span class="mono">"cm"</span> 就是两段拼起来：</p>
+      <div class="charbox">
+        <div class="chipbit"><span class="c">c</span><span class="b">01100011</span></div>
+        <div class="chipbit"><span class="c">m</span><span class="b">01101101</span></div>
+        <div class="chipbit" style="border-color:#BBD4F5;background:#F4F9FF"><span class="c">"cm"</span><span class="b">01100011 01101101</span></div>
+      </div>
+    </div>
+
+    <div class="concl"><span>✔</span><div><b>结论：</b>计算机中，数值、文字、图像、声音、视频等一切数据，最终都以<b>二进制</b>形式存储和处理。二进制是数据在机器中的"通用语言"。</div></div>
+    <div class="edge"><span>⚠</span><div><b>易错点：</b>不要说"只有数字才用二进制"。一张 100 KB 的照片，在硬盘里同样是几十万个 0 和 1——只是人眼看到的被重新"翻译"回了图像。</div></div>
+  </section>
+
+  <!-- ===== ③ 语义性 ===== -->
+  <section class="sec reveal" id="s3">
+    <div class="sec-head">
+      <div class="no">③</div>
+      <div>
+        <h2>特征二：语义性</h2>
+        <div class="sub">同一串符号，放在不同语境里，含义完全不同</div>
+      </div>
+    </div>
+    <div class="sec-title-underline"></div>
+
+    <p>数据本身只是一串符号，它的含义由<span class="kw">语境</span>（它记录的是谁的、什么属性、什么单位）决定。这就是数据的<span class="kw">语义性</span>。</p>
+
+    <div class="lab">
+      <div class="lab-head">
+        <div class="t">动手：给"38.5"找语境</div>
+        <div class="s">点一张语境卡，看这串符号变成什么</div>
+      </div>
+      <div class="sem">
+        <div class="sem-num">
+          <div class="big">38.5</div>
+          <div class="cap">一串符号</div>
+        </div>
+        <div>
+          <div class="sem-cards" id="semCards">
+            <div class="sem-card" data-m="体温计" data-d="体温 38.5℃，已经发烧，需要休息" data-tag="健康"><div class="k">🌡 体温计</div><div class="d">38.5 ℃</div><div class="s">腋下测了 5 分钟</div></div>
+            <div class="sem-card" data-m="商店价签" data-d="标价 38.5 元，买这支笔要付这么多钱" data-tag="消费"><div class="k">🏷 商店价签</div><div class="d">38.5 元</div><div class="s">一支中性笔的价格</div></div>
+            <div class="sem-card" data-m="鞋码标签" data-d="鞋码 38.5 码，对应脚长 24.5 厘米左右" data-tag="生活"><div class="k">👟 鞋码标签</div><div class="d">38.5 码</div><div class="s">欧洲鞋码的一半码</div></div>
+            <div class="sem-card" data-m="气象站" data-d="气温 38.5℃，是当天最高气温" data-tag="天气"><div class="k">🌤 气象站</div><div class="d">38.5 ℃</div><div class="s">午后 14 时的记录</div></div>
+          </div>
+          <div class="semread" id="semRead">四个卡片都是 <span class="mono">38.5</span>。点一张，读一读它在那个语境里意味着什么。</div>
+        </div>
+      </div>
+      <div class="inline-note"><span>▸</span><div>再看一个更狠的例子：<b>01101101</b>。它可以是字母 <span class="mono">m</span> 的编码，也可以是十进制数 109。离开编码约定，谁也不知道它是谁——这就是<b>数据离不开语境</b>。</div></div>
+    </div>
+
+    <div class="concl"><span>✔</span><div><b>结论：</b>数据必须结合语境（对象、属性、单位、编码规则）才能被正确理解，这就是数据的<b>语义性</b>。同一个数据在不同语境下可以表达不同含义。</div></div>
+    <div class="edge"><span>⚠</span><div><b>易错点：</b>"38.5 就是 38.5"这句话在信息科技里是错的。脱离了语境的数字没有意义，这也是为什么采集数据时一定要连"字段名、单位、采集时间"一起带上。</div></div>
+  </section>
+
+  <!-- ===== ④ 分散性 ===== -->
+  <section class="sec reveal" id="s4">
+    <div class="sec-head">
+      <div class="no">④</div>
+      <div>
+        <h2>特征三：分散性</h2>
+        <div class="sub">数据散落在不同的系统、时间、地点，汇聚起来才有用</div>
+      </div>
+    </div>
+    <div class="sec-title-underline"></div>
+
+    <p>学校想给你做一份<span class="kw">体质健康报告</span>。可你的身高体重在体测仪里，出勤在教务系统里，吃饭在食堂刷卡机里，运动爱好藏在图书馆借阅记录里——<span class="hl">同一个人，数据散在四处</span>。</p>
+
+    <div class="lab">
+      <div class="lab-head">
+        <div class="t">动手：把四个数据源汇聚成一份报告</div>
+        <div class="s">点节点采集 / 断开，看报告缺了什么</div>
+        <div class="cv-actions" style="margin:0 0 0 auto">
+          <button class="btn sm primary" id="btnCollectAll">一键采集</button>
+          <button class="btn sm ghost" id="btnResetCollect">重置</button>
+        </div>
+      </div>
+      <div class="converge" id="converge">
+        <svg id="cvSvg" viewBox="0 0 900 330" preserveAspectRatio="none"></svg>
+        <div class="cv-node" data-k="jwc" style="left:2%; top:12%"><span class="st">未采集</span><div class="n">🏫 教务系统</div><div class="d">班级、年龄、出勤</div></div>
+        <div class="cv-node" data-k="fit" style="right:2%; top:12%"><span class="st">未采集</span><div class="n">📏 体测仪</div><div class="d">身高、体重、肺活量</div></div>
+        <div class="cv-node" data-k="canteen" style="left:2%; bottom:8%"><span class="st">未采集</span><div class="n">🍚 食堂刷卡</div><div class="d">就餐时间、饮食结构</div></div>
+        <div class="cv-node" data-k="lib" style="right:2%; bottom:8%"><span class="st">未采集</span><div class="n">📚 图书馆</div><div class="d">运动类书籍借阅</div></div>
+        <div class="cv-center">
+          <div class="h">体质健康报告</div>
+          <div class="v" id="cvTitle">等待采集</div>
+          <div class="cnt" id="cvCount">0<span style="font-size:13px;color:#8FA8C4"> / 4 源</span></div>
+          <div class="miss" id="cvMiss"></div>
+        </div>
+      </div>
+      <div class="inline-note"><span>▸</span><div>只采集两类数据，报告只能给出半张结论；四类都到齐，才拼得出一份完整的画像。<b>分散不是缺点，是常态</b>——所以才需要采集、汇聚、清洗这一整套流程。</div></div>
+    </div>
+
+    <div class="concl"><span>✔</span><div><b>结论：</b>数据在空间、时间、系统上呈<b>分散</b>状态：同一对象的数据往往来自不同来源、不同时刻。要形成有用的信息，必须经过采集与汇聚。</div></div>
+    <div class="edge"><span>⚠</span><div><b>易错点：</b>"数据分散"不等于"数据没用"。真正的难点在于：怎么把分散的数据对到同一个人、同一件事上（这就是"数据关联"），以及汇聚时如何保护隐私。</div></div>
+  </section>
+
+  <!-- ===== ⑤ 多样性与感知性 ===== -->
+  <section class="sec reveal" id="s5">
+    <div class="sec-head">
+      <div class="no">⑤</div>
+      <div>
+        <h2>特征四：多样性与感知性</h2>
+        <div class="sub">形式有数值、文字、图像、声音、视频；又能被人直接感知</div>
+      </div>
+    </div>
+    <div class="sec-title-underline"></div>
+
+    <p>同一件事，可以用不同的形式记录下来：体温可以是数字，也可以是体温计的照片、护士的一段语音。这种形式上的丰富，就是数据的<span class="kw">多样性</span>；而这些形式都能被人的感官接收，是数据的<span class="kw">感知性</span>。</p>
+
+    <div class="lab">
+      <div class="lab-head">
+        <div class="t">动手：五种形式，五种感知</div>
+        <div class="s">点标签切换，留意"人看到的"和"机器存下的"差别</div>
+      </div>
+      <div class="tabs" id="mediaTabs">
+        <button class="on" data-k="num">数值</button>
+        <button data-k="txt">文本</button>
+        <button data-k="img">图像</button>
+        <button data-k="snd">声音</button>
+        <button data-k="vid">视频</button>
+      </div>
+      <div class="media-stage" id="mediaStage"></div>
+    </div>
+
+    <div class="concl"><span>✔</span><div><b>结论：</b>数据的形式<b>多样</b>（数值、文字、图像、声音、视频等），并且能被人<b>感知</b>；不管原始形式是什么，进入计算机后都会统一转换为二进制。</div></div>
+    <div class="edge"><span>⚠</span><div><b>易错点：</b>"多样"不是指"乱"。同一种事物可以用多种形式记录，但要能被计算机处理，就必须按约定<b>编码</b>（如像素用颜色值、声音用采样点）。</div></div>
+  </section>
+
+  <!-- ===== ⑥ 小结 ===== -->
+  <section class="sec reveal" id="s6">
+    <div class="sec-head">
+      <div class="no">⑥</div>
+      <div>
+        <h2>小结：四个特征，四个侧面</h2>
+        <div class="sub">它们不是先后步骤，而是同一件事的四种看法</div>
+      </div>
+    </div>
+    <div class="sec-title-underline"></div>
+
+    <div class="sum-grid">
+      <div class="sum-card">
+        <div class="h">二进制 <span>存储的形式</span></div>
+        <div class="p">计算机只有通/断两种状态，一切数据最终被写成 0 和 1。</div>
+        <div class="w">若忽略它，会误以为"只有数字才用二进制"，看不懂照片、声音也是 0/1。</div>
+      </div>
+      <div class="sum-card">
+        <div class="h">语义性 <span>含义的来源</span></div>
+        <div class="p">同一串符号，靠语境、字段名、单位、编码约定才确定含义。</div>
+        <div class="w">若忽略它，会把"38.5 ℃"和"38.5 元"当成同一个数据。</div>
+      </div>
+      <div class="sum-card">
+        <div class="h">分散性 <span>存在的状态</span></div>
+        <div class="p">同一对象的数据散在不同系统、不同时间、不同地点。</div>
+        <div class="w">若忽略它，会以为"一个系统里就有全部数据"，忽略采集与关联。</div>
+      </div>
+      <div class="sum-card">
+        <div class="h">多样性与感知性 <span>呈现的样子</span></div>
+        <div class="p">数值、文字、图像、声音、视频，都能被人感知，也都能被编码。</div>
+        <div class="w">若忽略它，会以为"数据只有表格"，看不见身边的图像与声音数据。</div>
+      </div>
+    </div>
+
+    <div class="lab" style="margin-top:18px">
+      <div class="lab-head"><div class="t">回到主线问题</div></div>
+      <p class="small" style="margin:0">计算机能"读懂"照片，因为照片被记录成了像素、又被编码成二进制，还带着"这是一张图"的格式约定（语义）；而孤零零的 <span class="mono">38.5</span> 没有告诉我们它记录的是谁、什么属性、什么单位——<b>缺了语境，机器和人一样读不懂</b>。至于一份完整的报告，还需要把分散在各处的数据汇聚起来。</p>
+    </div>
+  </section>
+
+  <!-- ===== ⑦ 课堂练习 ===== -->
+  <section class="sec reveal" id="s7">
+    <div class="sec-head">
+      <div class="no o">⑦</div>
+      <div>
+        <h2>课堂练习：把答案交上来</h2>
+        <div class="sub">教师发起 → 学生用链接作答 → 结果实时回到本页</div>
+      </div>
+    </div>
+    <div class="sec-title-underline"></div>
+
+    <div class="prac-head">
+      <button class="btn primary" id="btnStartClass">发起课堂练习</button>
+      <button class="btn" id="btnOpenDash">打开课堂看板</button>
+      <span class="prac-state" id="pracState">尚未发起。发起后会生成本节课的练习链接与二维码。</span>
+    </div>
+
+    <div id="teacherPanel">
+      <div class="stat-row" style="margin-top:16px">
+        <div class="stat"><div class="k">已提交</div><div class="v" id="stCount">0<small> 人</small></div></div>
+        <div class="stat"><div class="k">平均正确率</div><div class="v" id="stScore">—</div></div>
+        <div class="stat"><div class="k">最易错题</div><div class="v" id="stWorst" style="font-size:20px">—</div></div>
+      </div>
+      <div class="prac-grid">
+        <div class="lab" style="margin:0">
+          <div class="lab-head"><div class="t">这节课的 6 道题</div><div class="s">学生提交后，逐题统计正确率与选项分布</div></div>
+          <ol class="qlist" id="qPreview"></ol>
+          <div class="inline-note"><span>▸</span><div>把右边的链接或二维码发给学生（班级群 / 投屏扫码）。学生一提交，这里的数字和"课堂看板"会<b>实时</b>刷新。</div></div>
+        </div>
+        <div class="qr-box">
+          <div class="svgwrap" id="qrWrap"></div>
+          <div class="code" id="qrCode"></div>
+          <div class="link-row">
+            <input class="link-input" id="stuLink" readonly>
+            <button class="btn sm" id="btnCopyLink">复制</button>
+          </div>
+          <div class="small muted" style="margin-top:8px;text-align:left">课堂码每次发起都会变，下课后自动失效。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="max-width:1180px;margin:6px auto 0;padding:0 4px;color:var(--muted-2);font-size:12px;line-height:1.9">
+    <div>练习提交通过一个临时公共通道完成：课堂码随即生成、约 12 小时自动过期，只在本节课内可用；姓名仅用于课堂统计，请勿填写与课堂无关的个人信息。</div>
+    <div>若通道不通，学生端会给出"提交码"，教师可在看板里贴码汇总，不影响上课。</div>
+  </footer>
+</main>
+
+<!-- ===== 学生端（同一页面，链接带 #practice 进入） ===== -->
+<section id="studentView">
+  <div class="stu-card">
+    <h1 class="stu-title">课堂练习 · 数据及其特征</h1>
+    <div class="stu-sub" id="stuSub">共 6 题 · 提交后立即看到批改与解析</div>
+    <div class="field">
+      <input id="stuName" placeholder="你的姓名（用于课堂统计）" maxlength="12" autocomplete="off">
+      <input id="stuClass" placeholder="班级（可选，如 高一3班）" maxlength="12" autocomplete="off">
+    </div>
+  </div>
+  <div id="stuQuiz"></div>
+  <div class="submitbar" style="padding:0 4px">
+    <button class="btn primary" id="btnSubmitQuiz" style="padding:12px 26px">提交答案</button>
+    <span class="tip" id="stuTip"></span>
+  </div>
+  <div id="stuResult" style="display:none; margin-top:16px"></div>
+</section>
+
+<!-- ===== 课堂看板 ===== -->
+<div class="dash" id="dash">
+  <div class="dash-inner">
+    <div class="dash-top">
+      <div class="t">课堂看板</div>
+      <div class="live" id="dashLive"><i></i><span>未连接</span></div>
+      <div style="margin-left:auto; display:flex; gap:8px; flex-wrap:wrap">
+        <button class="btn sm" id="btnExport">导出 CSV</button>
+        <button class="btn sm" id="btnResetClass">换新课堂码</button>
+        <button class="btn sm" id="btnCloseDash">关闭</button>
+      </div>
+    </div>
+    <div class="dash-body">
+      <div class="dash-sec">
+        <div class="h">整体 <span id="dashMeta"></span></div>
+        <div class="stat-row" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+          <div class="stat"><div class="k">参与人数</div><div class="v" id="dCount">0<small> 人</small></div></div>
+          <div class="stat"><div class="k">平均正确率</div><div class="v" id="dRate">—</div></div>
+          <div class="stat"><div class="k">满分人数</div><div class="v" id="dFull">0<small> 人</small></div></div>
+          <div class="stat"><div class="k">需重讲</div><div class="v" id="dWeak" style="font-size:18px">—</div></div>
+        </div>
+      </div>
+      <div class="dash-sec">
+        <div class="h">逐题正确率与选项分布 <span>绿色为正确选项，红色为错选最多的一项</span></div>
+        <div id="dashQs"></div>
+      </div>
+      <div class="dash-sec">
+        <div class="h">提交明细 <span>按提交时间排序</span></div>
+        <div class="roster"><table><thead><tr><th>姓名</th><th>班级</th><th>得分</th><th>提交时间</th></tr></thead><tbody id="dashRoster"><tr><td colspan="4" class="empty">还没有人提交</td></tr></tbody></table></div>
+      </div>
+      <div class="dash-sec">
+        <div class="h">手动汇总 <span>通道不通时，把学生端显示的"提交码"逐行贴进来</span></div>
+        <textarea class="paste" id="pasteCodes" placeholder="每行一个提交码，例如：eyJuIjoi..."></textarea>
+        <div style="margin-top:8px"><button class="btn sm" id="btnPasteImport">导入这些提交码</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
+<script>
+/* ================= 数据及其特征 · 课件脚本 ================= */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- 小工具 ---------- */
+  function toast(msg) {
+    var box = $('#toast'); if (!box) return;
+    var el = document.createElement('div');
+    el.className = 'toast'; el.textContent = msg;
+    box.appendChild(el);
+    requestAnimationFrame(function () { el.classList.add('on'); });
+    setTimeout(function () {
+      el.classList.remove('on');
+      setTimeout(function () { el.remove(); }, 350);
+    }, 2200);
+  }
+  function b64enc(str) {
+    var bytes = new TextEncoder().encode(str), bin = '';
+    bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function b64dec(s) {
+    try {
+      var t = s.trim().replace(/-/g, '+').replace(/_/g, '/');
+      while (t.length % 4) t += '=';
+      var bin = atob(t), arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(arr));
+    } catch (e) { return null; }
+  }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function fmtTime(ts) {
+    var d = new Date(ts);
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+
+  /* ---------- 阅读进度 + 导航高亮 ---------- */
+  var progress = $('#progress');
+  var secIds = ['s1', 's2', 's3', 's4', 's5', 's6', 's7'];
+  function onScroll() {
+    var h = document.documentElement;
+    var p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+    if (progress) progress.style.width = (p * 100).toFixed(1) + '%';
+    var cur = secIds[0], mid = window.innerHeight * 0.34;
+    secIds.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= mid) cur = id;
+    });
+    $$('#navchain a').forEach(function (a) {
+      a.classList.toggle('on', a.getAttribute('data-t') === cur);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  $$('.reveal').forEach(function (el) { io.observe(el); });
+
+  $$('#navchain a').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var el = document.getElementById(a.getAttribute('data-t'));
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 76, behavior: 'smooth' });
+    });
+  });
+
+  /* ================= ① 记录器 ================= */
+  var REC = {
+    stu: [['姓名', '李思远'], ['性别', '男'], ['年龄', '15 岁'], ['身高', '172 cm'], ['体重', '58 kg'], ['体温', '36.5 ℃']],
+    room: [['名称', '高一（3）班教室'], ['面积', '72 m²'], ['人数', '48 人'], ['室内温度', '26.4 ℃'], ['光照', '420 lx'], ['使用中', '是']],
+    fit: [['测试项目', '800 米跑'], ['成绩', '3 分 42 秒'], ['心率', '156 次/分'], ['肺活量', '3200 mL'], ['测试日期', '2026-10-16'], ['测试地点', '学校操场']]
+  };
+  function renderRec(key) {
+    var body = $('#recBody'); if (!body) return;
+    body.innerHTML = '';
+    REC[key].forEach(function (row, i) {
+      var tr = document.createElement('tr');
+      tr.className = 'rec-row';
+      tr.style.animationDelay = (i * 70) + 'ms';
+      tr.innerHTML = '<td>' + row[0] + '</td><td>' + row[1] + '</td>';
+      body.appendChild(tr);
+    });
+    var bits = $('#recBits'); if (bits) bits.style.display = 'none';
+  }
+  $$('#recTabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('#recTabs button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      renderRec(b.getAttribute('data-k'));
+    });
+  });
+  renderRec('stu');
+
+  var btnRecBits = $('#btnRecBits');
+  if (btnRecBits) {
+    btnRecBits.addEventListener('click', function () {
+      var box = $('#recBits'), out = $('#recBitsBox');
+      var key = ($('#recTabs button.on') || {}).getAttribute ? $('#recTabs button.on').getAttribute('data-k') : 'stu';
+      var txt = REC[key].map(function (r) { return r[0] + ':' + r[1]; }).join(' | ');
+      var bytes = new TextEncoder().encode(txt);
+      var shown = Array.prototype.slice.call(bytes, 0, 12);
+      var bitStr = shown.map(function (b) { return b.toString(2).padStart(8, '0'); }).join(' ');
+      var hex = shown.map(function (b) { return b.toString(16).toUpperCase().padStart(2, '0'); }).join(' ');
+      out.innerHTML = '<div>UTF-8 字节：<span class="mono">' + hex + (bytes.length > 12 ? ' …' : '') + '</span></div>' +
+        '<div style="margin-top:6px">写成二进制："' + bitStr + (bytes.length > 12 ? ' …' : '') + '"</div>' +
+        '<div style="margin-top:6px;color:#8595A8">整条记录共 ' + bytes.length + ' 字节 = ' + (bytes.length * 8) + ' 位</div>';
+      box.style.display = 'block';
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  }
+
+  /* ================= ② 二进制 ================= */
+  var WEIGHTS = [128, 64, 32, 16, 8, 4, 2, 1];
+  var prevBits = [];
+  function renderBits(n) {
+    var wrap = $('#bits'); if (!wrap) return;
+    if (!wrap.children.length) {
+      WEIGHTS.forEach(function (w) {
+        var d = document.createElement('div');
+        d.className = 'bit';
+        d.innerHTML = '<div class="v">0</div><div class="w">' + w + '</div>';
+        wrap.appendChild(d);
+      });
+    }
+    var bin = n.toString(2).padStart(8, '0').slice(-8);
+    var cells = $$('#bits .bit');
+    cells.forEach(function (c, i) {
+      var v = bin[i] === '1';
+      var was = prevBits[i];
+      c.classList.toggle('on', v);
+      c.querySelector('.v').textContent = v ? '1' : '0';
+      if (was !== undefined && was !== v) {
+        c.classList.remove('flip');
+        void c.offsetWidth;
+        c.classList.add('flip');
+      }
+      prevBits[i] = v;
+    });
+    var sum = [], total = 0;
+    bin.split('').forEach(function (ch, i) {
+      if (ch === '1') { sum.push(WEIGHTS[i]); total += WEIGHTS[i]; }
+    });
+    $('#sumline').innerHTML = '加权求和：' + (sum.length ? sum.join(' + ') + ' = <b>' + total + '</b>' : '0 = <b>0</b>') +
+      '　·　8 位一共能表示 ' + '2⁸ = 256' + ' 种状态（0–255）';
+  }
+  var binInput = $('#binInput');
+  if (binInput) {
+    var fire = function () {
+      var n = parseInt(binInput.value, 10);
+      if (isNaN(n)) n = 0;
+      n = Math.max(0, Math.min(255, n));
+      binInput.value = n;
+      renderBits(n);
+    };
+    binInput.addEventListener('input', fire);
+    binInput.addEventListener('change', fire);
+    $$('[data-preset]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        binInput.value = b.getAttribute('data-preset');
+        fire();
+      });
+    });
+    renderBits(parseInt(binInput.value, 10) || 180);
+  }
+
+  /* ================= ③ 语义性 ================= */
+  var semRead = $('#semRead');
+  $$('#semCards .sem-card').forEach(function (card) {
+    card.addEventListener('click', function () {
+      $$('#semCards .sem-card').forEach(function (c) { c.classList.remove('on'); });
+      card.classList.add('on');
+      semRead.innerHTML = '在「<b>' + card.getAttribute('data-m') + '</b>」的语境里，<span class="mono">38.5</span> 表示：' +
+        '<b>' + card.getAttribute('data-d') + '</b>　<span class="tag">' + card.getAttribute('data-tag') + '</span>';
+      semRead.animate([{ opacity: 0.25, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 260 });
+    });
+  });
+
+  /* ================= ④ 分散性 ================= */
+  var NODES = [
+    { k: 'jwc', x: 93, y: 80, part: '班级/年龄' },
+    { k: 'fit', x: 807, y: 80, part: '身高体重' },
+    { k: 'canteen', x: 93, y: 264, part: '饮食结构' },
+    { k: 'lib', x: 807, y: 264, part: '运动兴趣' }
+  ];
+  var got = {};
+  var svg = $('#cvSvg');
+  function initConverge() {
+    if (!svg) return;
+    var html = '';
+    NODES.forEach(function (n, i) {
+      var cx = 450, cy = 172;
+      var mx = (n.x + cx) / 2 + (n.x < cx ? 40 : -40);
+      var my = (n.y + cy) / 2;
+      html += '<path id="p' + i + '" class="flowline" data-k="' + n.k + '" d="M' + n.x + ',' + n.y + ' Q' + mx + ',' + my + ' ' + cx + ',' + cy + '"/>';
+      html += '<circle class="cv-pulse" r="4" data-k="' + n.k + '"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#p' + i + '"/></animateMotion></circle>';
+    });
+    svg.innerHTML = html;
+  }
+  initConverge();
+
+  function updateConverge() {
+    var cnt = 0, parts = [];
+    NODES.forEach(function (n) {
+      var on = !!got[n.k];
+      if (on) { cnt++; parts.push(n.part); }
+      var node = $('.cv-node[data-k="' + n.k + '"]');
+      if (node) {
+        node.classList.toggle('got', on);
+        node.classList.toggle('off', false);
+        node.querySelector('.st').textContent = on ? '已采集' : '未采集';
+      }
+      var path = $('#p' + NODES.indexOf(n));
+      if (path) path.classList.toggle('on', on);
+      var pulse = $('.cv-pulse[data-k="' + n.k + '"]');
+      if (pulse) pulse.classList.toggle('go', on);
+    });
+    var c = $('#cvCount'), t = $('#cvTitle'), m = $('#cvMiss');
+    if (c) c.innerHTML = cnt + '<span style="font-size:13px;color:#8FA8C4"> / 4 源</span>';
+    if (t) t.textContent = cnt === 0 ? '等待采集' : (cnt === 4 ? '完整画像已生成' : '画像残缺');
+    if (m) m.textContent = cnt === 4 ? '' : (cnt === 0 ? '还没有任何数据' : '缺少：' + NODES.filter(function (n) { return !got[n.k]; }).map(function (n) { return n.part; }).join('、'));
+  }
+  $$('#converge .cv-node').forEach(function (node) {
+    node.addEventListener('click', function () {
+      var k = node.getAttribute('data-k');
+      got[k] = !got[k];
+      updateConverge();
+      var n = NODES.filter(function (x) { return x.k === k; })[0];
+      toast(got[k] ? '已采集：' + n.part : '已断开：' + n.part);
+    });
+  });
+  var btnAll = $('#btnCollectAll');
+  if (btnAll) {
+    btnAll.addEventListener('click', function () {
+      var i = 0;
+      var tick = setInterval(function () {
+        if (i >= NODES.length) { clearInterval(tick); updateConverge(); toast('四个数据源已汇聚'); return; }
+        got[NODES[i].k] = true;
+        updateConverge();
+        i++;
+      }, 380);
+    });
+  }
+  var btnResetCv = $('#btnResetCollect');
+  if (btnResetCv) btnResetCv.addEventListener('click', function () { got = {}; updateConverge(); });
+  updateConverge();
+
+  /* ================= ⑤ 多样性与感知性 ================= */
+  var stage = $('#mediaStage');
+  var mediaTimer = null, audioCtx = null, vidRaf = null;
+
+  function stopMedia() {
+    if (mediaTimer) { clearInterval(mediaTimer); mediaTimer = null; }
+    if (vidRaf) { cancelAnimationFrame(vidRaf); vidRaf = null; }
+    if (audioCtx) { try { audioCtx.close(); } catch (e) {} audioCtx = null; }
+  }
+
+  function panel(inner) { if (stage) stage.innerHTML = inner; }
+
+  var MEDIA = {
+    num: function () {
+      panel('<div class="media-demo"><div><div class="counter" id="cntNum">0.0</div>' +
+        '<div class="small muted" style="margin-top:2px">一次体测记录下来的体温读数</div></div>' +
+        '<div class="media-side"><div class="k">人看到的是</div><div class="v">一个带单位的数值：36.5 ℃</div>' +
+        '<div class="k" style="margin-top:10px">机器存下的是</div><div class="v mono" style="font-size:13px;color:#144E9C">00110100 00110110 00101110 00110101</div>' +
+        '<div class="small muted" style="margin-top:8px">注意：连"小数点"也是一个字符，也有自己的编码。</div></div></div>');
+      var el = $('#cntNum'), v = 0, target = 36.5;
+      mediaTimer = setInterval(function () {
+        v += target / 22;
+        if (v >= target) { v = target; clearInterval(mediaTimer); mediaTimer = null; }
+        if (el) el.textContent = v.toFixed(1);
+      }, 42);
+    },
+    txt: function () {
+      panel('<div class="media-demo"><div style="flex:1 1 300px"><div class="typer" id="typer"></div>' +
+        '<div class="small muted" style="margin-top:8px">一条校医的记录。文字同样被逐字编码成 0 和 1。</div></div></div>');
+      var el = $('#typer'), s = '体温 38.5℃，请多喝水，注意休息。', i = 0;
+      el.innerHTML = '<span class="car"></span>';
+      mediaTimer = setInterval(function () {
+        i++;
+        el.innerHTML = s.slice(0, i) + '<span class="car"></span>';
+        if (i >= s.length) {
+          clearInterval(mediaTimer); mediaTimer = null;
+          el.innerHTML = s + '<span class="car"></span>';
+        }
+      }, 85);
+    },
+    img: function () {
+      panel('<div class="media-demo">' +
+        '<canvas class="media-canvas" id="cvImg" width="220" height="220"></canvas>' +
+        '<div class="media-side"><div class="k">人看到的是</div><div class="v">一张"数据上传"的图标</div>' +
+        '<div class="k" style="margin-top:10px">机器存下的是</div><div class="pixelhint" id="pxBits"></div>' +
+        '<div class="small muted" style="margin-top:8px">图像 = 一格一格像素；每个像素 = 一个颜色数值。</div></div></div>');
+      var cv = $('#cvImg'); if (!cv) return;
+      var ctx = cv.getContext('2d');
+      var G = 11, size = 220 / G;
+      var pattern = [
+        '...........',
+        '.....#.....',
+        '....###....',
+        '...#####...',
+        '..#######..',
+        '.....#.....',
+        '.....#.....',
+        '...........',
+        '..#######..',
+        '..#######..',
+        '...........'
+      ];
+      var order = [];
+      for (var y = 0; y < G; y++) for (var x = 0; x < G; x++) order.push([x, y]);
+      var idx = 0;
+      ctx.fillStyle = '#0F1B2D'; ctx.fillRect(0, 0, 220, 220);
+      mediaTimer = setInterval(function () {
+        var step = 0;
+        while (idx < order.length && step < 6) {
+          var p = order[idx++]; step++;
+          var on = pattern[p[1]] && pattern[p[1]][p[0]] === '#';
+          ctx.fillStyle = on ? '#6EC1FF' : 'rgba(110,193,255,.09)';
+          ctx.fillRect(p[0] * size + 1, p[1] * size + 1, size - 2, size - 2);
+        }
+        if (idx >= order.length) { clearInterval(mediaTimer); mediaTimer = null; }
+      }, 60);
+      var row = '';
+      for (var k = 0; k < G; k++) row += pattern[4][k] === '#' ? '1' : '0';
+      var bits = $('#pxBits');
+      if (bits) bits.innerHTML = '第 5 行像素的亮/暗：<br>' + row + '<br><span style="color:#8595A8">11 个像素只用了 11 位（每像素 1 位，仅黑白）</span>';
+    },
+    snd: function () {
+      panel('<div class="media-demo"><div><canvas class="media-canvas" id="cvWave" width="260" height="120"></canvas>' +
+        '<div style="margin-top:10px"><button class="btn primary sm" id="btnPlay">播放这段声音</button></div></div>' +
+        '<div class="media-side"><div class="k">人听到的是</div><div class="v">三个逐渐升高的音</div>' +
+        '<div class="k" style="margin-top:10px">机器存下的是</div><div class="v">每秒上万次"采样点"，每个点一个数值</div>' +
+        '<div class="small muted" style="margin-top:8px">采样越密、位数越多，声音越接近原声。</div></div></div>');
+      var cv = $('#cvWave');
+      function drawWave(amp) {
+        if (!cv) return;
+        var ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+        ctx.fillStyle = '#0F1B2D'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(110,193,255,.25)'; ctx.beginPath(); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke();
+        ctx.strokeStyle = '#6EC1FF'; ctx.lineWidth = 2; ctx.beginPath();
+        for (var x = 0; x <= W; x++) {
+          var t = x / W;
+          var y = H / 2 - Math.sin(t * Math.PI * 6) * (H * 0.34) * amp * Math.exp(-Math.pow((t - 0.5) * 1.6, 2));
+          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      drawWave(1);
+      var btn = $('#btnPlay');
+      if (btn) btn.addEventListener('click', function () {
+        try {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          var notes = [440, 554.37, 659.25], t0 = audioCtx.currentTime;
+          notes.forEach(function (f, i) {
+            var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+            o.type = 'sine'; o.frequency.value = f;
+            var st = t0 + i * 0.42;
+            g.gain.setValueAtTime(0.0001, st);
+            g.gain.exponentialRampToValueAtTime(0.18, st + 0.03);
+            g.gain.exponentialRampToValueAtTime(0.0001, st + 0.4);
+            o.connect(g); g.connect(audioCtx.destination);
+            o.start(st); o.stop(st + 0.45);
+            setTimeout(function () { drawWave(1); }, i * 420);
+          });
+          setTimeout(function () { drawWave(0.15); }, 1400);
+          toast('这三个音，机器里是每秒上万个数');
+        } catch (e) { toast('当前环境不能播放声音'); }
+      });
+    },
+    vid: function () {
+      panel('<div class="media-demo">' +
+        '<canvas class="media-canvas" id="cvVid" width="260" height="150"></canvas>' +
+        '<div class="media-side"><div class="k">人看到的是</div><div class="v">一颗弹跳的球（动起来了）</div>' +
+        '<div class="k" style="margin-top:10px">机器存下的是</div><div class="v">连续的静态画面：<span class="mono" id="frameNo">0</span> 帧</div>' +
+        '<div class="small muted" style="margin-top:8px">每秒 24 帧连起来，人眼就看到了"运动"。</div></div></div>');
+      var cv = $('#cvVid'); if (!cv) return;
+      var ctx = cv.getContext('2d'), W = cv.width, H = cv.height, t = 0, frames = 0, lastT = performance.now();
+      function loop(now) {
+        if (now - lastT < 1000 / 24) { vidRaf = requestAnimationFrame(loop); return; }
+        lastT = now; t += 0.06; frames++;
+        ctx.fillStyle = '#0F1B2D'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(110,193,255,.12)';
+        for (var gx = 0; gx < W; gx += 26) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+        var x = W / 2 + Math.sin(t) * (W / 2 - 34);
+        var y = H - 34 - Math.abs(Math.cos(t * 1.6)) * (H - 78);
+        ctx.beginPath(); ctx.arc(x, y, 13, 0, Math.PI * 2);
+        ctx.fillStyle = '#FF7A18'; ctx.shadowColor = 'rgba(255,122,24,.6)'; ctx.shadowBlur = 18; ctx.fill(); ctx.shadowBlur = 0;
+        var fn = $('#frameNo'); if (fn) fn.textContent = frames % 1000;
+        vidRaf = requestAnimationFrame(loop);
+      }
+      vidRaf = requestAnimationFrame(loop);
+    }
+  };
+  $$('#mediaTabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('#mediaTabs button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      stopMedia();
+      var k = b.getAttribute('data-k');
+      MEDIA[k]();
+    });
+  });
+  if (stage) MEDIA.num();
+
+  /* ================= ⑦ 课堂练习 ================= */
+  var QUIZ = [
+    {
+      id: 'q1',
+      stem: '计算机中，图像、声音、文字等不同类型的数据，最终都以什么形式存储和处理？',
+      opts: ['十进制数', '二进制数（0 和 1）', '与原始形式完全相同的信号', '只有数字用二进制，其他保持原样'],
+      ans: 1,
+      why: ['十进制方便人阅读，但计算机内部并不用它存储。',
+        '正确。计算机元件只有"通/断"两种稳定状态，一切数据都被编码成 0 和 1。',
+        '原始信号必须先经过采样、量化、编码，不能原样保存。',
+        '图像、声音、视频同样被转成 0/1，这是本题最常见的迷思。']
+    },
+    {
+      id: 'q2',
+      stem: '病历上的"38.5"表示体温，价签上的"38.5"表示价格。同一串数字含义不同，这最能说明数据的（　）',
+      opts: ['二进制', '语义性', '分散性', '多样性与感知性'],
+      ans: 1,
+      why: ['二进制说的是存储形式，与含义无关。',
+        '正确。同一数据在不同语境下含义不同，说明含义依赖语境——这就是语义性。',
+        '分散性说的是数据散落在不同系统、时间、地点。',
+        '多样性说的是形式（数值、文字、图像、声音、视频）。']
+    },
+    {
+      id: 'q3',
+      stem: '学校要生成"学生体质健康报告"，需要分别从教务系统、体测仪、食堂刷卡记录、图书馆借阅记录中取数。这主要体现数据的（　）',
+      opts: ['语义性', '分散性', '二进制', '感知性'],
+      ans: 1,
+      why: ['语义性说的是"含义靠语境"。',
+        '正确。同一对象的数据分散在不同系统、不同时间，必须先采集汇聚。',
+        '二进制说的是存储形式。',
+        '感知性说的是数据能被人感知。']
+    },
+    {
+      id: 'q4',
+      stem: '下列关于数据的说法，正确的是（　）',
+      opts: ['只有 36.5 这样的数值才算数据', '只有表格里的数字才算数据', '一张校园照片、一段广播录音也是数据', '数据必须是精确的、不能有误差'],
+      ans: 2,
+      why: ['数值只是数据的一种形式。',
+        '表格只是数据的组织方式，不是数据的边界。',
+        '正确。照片、录音、视频都是对事物属性的记录，都是数据。',
+        '采集就会有误差，数据允许误差，但必须记录单位和采集条件。']
+    },
+    {
+      id: 'q5',
+      stem: '十进制数 180 用 8 位二进制表示是（　）',
+      opts: ['10110100', '11001010', '10101010', '10010110'],
+      ans: 0,
+      why: ['正确。128 + 32 + 16 + 4 = 180，对应 10110100。',
+        '这是 202，位权加错了。',
+        '这是 170，注意 16 和 8 两位。',
+        '这是 150，注意从右往左的位权顺序。']
+    },
+    {
+      id: 'q6',
+      stem: '字符 c 的 ASCII 编码是 01100011，m 的是 01101101。字符 "cm" 的编码是（　）',
+      opts: ['0110001101101101', '0110110101100011', '01100011', '01101101 01100010'],
+      ans: 0,
+      why: ['正确。按字符顺序依次拼接：c 在前，m 在后。',
+        '顺序反了，编码是按字符顺序依次排列的。',
+        '这只是 c 的编码，漏掉了 m。',
+        'm 是对的，但把 c 的最后一位写成了 0，抄写错误。']
+    }
+  ];
+  var ANS_LETTER = ['A', 'B', 'C', 'D'];
+
+  var STORE_KEY = 'dxsjj_topic_v1';
+  var SERVERS = ['https://ntfy.envs.net', 'https://ntfy.mzte.de'];
+  var SRV_KEY = 'dxsjj_server_v1';
+  var state = {
+    topic: localStorage.getItem(STORE_KEY) || '',
+    server: localStorage.getItem(SRV_KEY) || '',
+    mode: 'teacher',
+    answers: new Array(QUIZ.length).fill(-1),
+    subs: {},
+    submitted: false,
+    ess: [],
+    netOk: false
+  };
+
+  function newTopic() {
+    var s = 'xxkjsj' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-3);
+    return s.toLowerCase();
+  }
+  function studentLink() {
+    var base = location.href.split('#')[0];
+    return base + '#practice?t=' + state.topic;
+  }
+
+  /* ---- 网络：课堂通道（双节点分流，避免单点限流） ---- */
+  function shuffled(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function ntPost(topic, obj) {
+    var list = shuffled(SERVERS), i = 0;
+    function tryOne() {
+      if (i >= list.length) return Promise.reject(new Error('all failed'));
+      var srv = list[i++];
+      return fetch(srv + '/' + topic, {
+        method: 'POST', body: JSON.stringify(obj),
+        headers: { 'Content-Type': 'text/plain' }, cache: 'no-store'
+      }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).catch(function () { return tryOne(); });
+    }
+    return tryOne();
+  }
+  function parseNdjson(txt) {
+    var out = [];
+    (txt || '').split('\n').forEach(function (line) {
+      line = line.trim(); if (!line) return;
+      try { var o = JSON.parse(line); if (o && o.event === 'message') out.push(o); } catch (e) {}
+    });
+    return out;
+  }
+  function ntHistory(topic) {
+    return Promise.all(SERVERS.map(function (srv) {
+      return fetch(srv + '/' + topic + '/json?poll=1&since=all', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.text() : ''; })
+        .then(parseNdjson)
+        .catch(function () { return []; });
+    })).then(function (lists) {
+      var all = [];
+      lists.forEach(function (l) { all = all.concat(l); });
+      return all;
+    });
+  }
+  function ntSse(topic, onMsg, onState) {
+    if (state.ess) { state.ess.forEach(function (e) { try { e.close(); } catch (x) {} }); }
+    state.ess = [];
+    var opened = 0;
+    SERVERS.forEach(function (srv, idx) {
+      try {
+        var es = new EventSource(srv + '/' + topic + '/sse');
+        state.ess.push(es);
+        es.onopen = function () { opened++; onState(true, srv); };
+        es.onerror = function () { if (opened === 0 && idx === SERVERS.length - 1) onState(false); };
+        es.onmessage = function (ev) {
+          try {
+            var o = JSON.parse(ev.data);
+            if (o && o.event === 'message') onMsg(o);
+          } catch (e) {}
+        };
+      } catch (e) {}
+    });
+    setTimeout(function () { if (!opened) onState(false); }, 6000);
+  }
+
+  /* ---- 提交数据 ---- */
+  function ingest(msg) {
+    var payload = null;
+    try { payload = JSON.parse(msg.message); } catch (e) { payload = null; }
+    if (!payload || !payload.a) return false;
+    var key = msg.id || (payload.n + '|' + payload.ts);
+    if (state.subs[key]) return false;
+    var score = 0;
+    for (var i = 0; i < QUIZ.length; i++) if (payload.a[i] === QUIZ[i].ans) score++;
+    state.subs[key] = {
+      id: key, n: payload.n || '匿名', c: payload.c || '', a: payload.a,
+      ts: payload.ts || (msg.time ? msg.time * 1000 : Date.now()), score: score
+    };
+    return true;
+  }
+  function subsArr() {
+    return Object.keys(state.subs).map(function (k) { return state.subs[k]; })
+      .sort(function (x, y) { return x.ts - y.ts; });
+  }
+  function analytics() {
+    var arr = subsArr(), n = arr.length;
+    var per = QUIZ.map(function (q, qi) {
+      var cnt = [0, 0, 0, 0], right = 0;
+      arr.forEach(function (s) {
+        var pick = s.a[qi];
+        if (typeof pick === 'number' && pick >= 0 && pick < 4) cnt[pick]++;
+        if (pick === q.ans) right++;
+      });
+      return { qi: qi, cnt: cnt, right: right, rate: n ? right / n : 0 };
+    });
+    var totalRate = n ? arr.reduce(function (a, s) { return a + s.score; }, 0) / (n * QUIZ.length) : 0;
+    var full = arr.filter(function (s) { return s.score === QUIZ.length; }).length;
+    var worst = per.slice().sort(function (a, b) { return a.rate - b.rate; })[0];
+    return { arr: arr, n: n, per: per, totalRate: totalRate, full: full, worst: worst };
+  }
+
+  /* ---- 教师端渲染 ---- */
+  function renderQr() {
+    var wrap = $('#qrWrap'); if (!wrap) return;
+    var link = studentLink();
+    try {
+      var qr = qrcode(0, 'M');
+      qr.addData(link);
+      qr.make();
+      wrap.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2 });
+    } catch (e) { wrap.innerHTML = '<div class="small muted">二维码生成失败，请直接复制链接</div>'; }
+    var code = $('#qrCode');
+    if (code) code.textContent = '课堂码：' + state.topic;
+    var input = $('#stuLink');
+    if (input) input.value = link;
+  }
+
+  function renderQPreview() {
+    var ol = $('#qPreview'); if (!ol) return;
+    ol.innerHTML = QUIZ.map(function (q, i) {
+      var stem = q.stem.length > 30 ? q.stem.slice(0, 30) + '…' : q.stem;
+      return '<li>' + stem + '<em>答案：' + ANS_LETTER[q.ans] + '</em></li>';
+    }).join('');
+  }
+
+  function refreshTeacherPanel() {
+    var a = analytics();
+    var st = $('#pracState'), c = $('#stCount'), s = $('#stScore'), w = $('#stWorst');
+    if (c) c.innerHTML = a.n + '<small> 人</small>';
+    if (s) s.textContent = a.n ? Math.round(a.totalRate * 100) + '%' : '—';
+    if (w) w.textContent = a.n ? ('第 ' + (a.worst.qi + 1) + ' 题') : '—';
+    if (st) {
+      st.innerHTML = state.topic
+        ? (state.netOk ? '<span class="tag g">通道已连接</span> ' : '<span class="tag r">通道未连接</span> ') + '课堂码 <b class="mono">' + state.topic + '</b> · 已提交 ' + a.n + ' 人'
+        : '尚未发起。发起后会生成本节课的练习链接与二维码。';
+    }
+    refreshDash(a);
+  }
+
+  function refreshDash(a) {
+    if (!$('#dash')) return;
+    a = a || analytics();
+    $('#dCount').innerHTML = a.n + '<small> 人</small>';
+    $('#dRate').textContent = a.n ? Math.round(a.totalRate * 100) + '%' : '—';
+    $('#dFull').innerHTML = a.full + '<small> 人</small>';
+    $('#dWeak').textContent = a.n ? ('第 ' + (a.worst.qi + 1) + ' 题') : '—';
+    $('#dashMeta').textContent = state.topic ? ('课堂码 ' + state.topic) : '';
+    var wrap = $('#dashQs');
+    wrap.innerHTML = '';
+    QUIZ.forEach(function (q, qi) {
+      var p = a.per[qi];
+      var maxWrong = 0, maxI = -1;
+      p.cnt.forEach(function (v, i) { if (i !== q.ans && v > maxWrong) { maxWrong = v; maxI = i; } });
+      var color = p.rate >= 0.8 ? '#12A05B' : (p.rate >= 0.5 ? '#E8A317' : '#D93A2B');
+      var pills = q.opts.map(function (o, i) {
+        var cls = 'optpill' + (i === q.ans ? ' ans' : (i === maxI && maxWrong > 0 ? ' pick' : ''));
+        return '<span class="' + cls + '">' + ANS_LETTER[i] + ' · ' + p.cnt[i] + ' 人</span>';
+      }).join('');
+      var div = document.createElement('div');
+      div.className = 'qbar';
+      div.innerHTML = '<div class="top"><span class="tag">第 ' + (qi + 1) + ' 题</span>' +
+        '<span class="q">' + q.stem + '</span>' +
+        '<span class="rate" style="color:' + color + '">' + (a.n ? Math.round(p.rate * 100) + '%' : '—') + '</span></div>' +
+        '<div class="track"><div class="fill" style="background:' + color + '"></div></div>' +
+        '<div class="opts">' + pills + '</div>';
+      wrap.appendChild(div);
+      requestAnimationFrame(function () { div.querySelector('.fill').style.width = (p.rate * 100) + '%'; });
+    });
+    var tb = $('#dashRoster');
+    if (!a.n) { tb.innerHTML = '<tr><td colspan="4" class="empty">还没有人提交</td></tr>'; return; }
+    tb.innerHTML = a.arr.slice().reverse().map(function (s) {
+      var color = s.score === QUIZ.length ? '#12A05B' : (s.score >= 4 ? '#E8A317' : '#D93A2B');
+      return '<tr><td class="nm">' + s.n + '</td><td>' + (s.c || '—') + '</td>' +
+        '<td class="sc" style="color:' + color + '">' + s.score + '/' + QUIZ.length + '</td>' +
+        '<td class="muted">' + fmtTime(s.ts) + '</td></tr>';
+    }).join('');
+  }
+
+  function startClass() {
+    state.topic = newTopic();
+    localStorage.setItem(STORE_KEY, state.topic);
+    state.subs = {};
+    renderQr();
+    refreshTeacherPanel();
+    var panel = $('#teacherPanel'); if (panel) panel.classList.add('on');
+    renderQPreview();
+    var btn = $('#btnStartClass'); if (btn) btn.textContent = '重新发起（换新码）';
+    connectChannel();
+    toast('课堂码已生成：' + state.topic);
+  }
+
+  function connectChannel() {
+    if (!state.topic) return;
+    state.netOk = false;
+    ntHistory(state.topic).then(function (msgs) {
+      var added = 0;
+      msgs.forEach(function (m) { if (ingest(m)) added++; });
+      state.netOk = true;
+      refreshTeacherPanel();
+      if (added) toast('已同步 ' + added + ' 条较早的提交');
+    }).catch(function () { refreshTeacherPanel(); });
+    ntSse(state.topic, function (msg) {
+      if (ingest(msg)) {
+        refreshTeacherPanel();
+        var last = subsArr().slice(-1)[0];
+        if (last) toast(last.n + ' 已提交 · 答对 ' + last.score + '/' + QUIZ.length);
+      }
+    }, function (ok) {
+      state.netOk = ok;
+      var live = $('#dashLive');
+      if (live) {
+        live.classList.toggle('on', ok);
+        live.querySelector('span').textContent = ok
+          ? '通道已连接 · 实时（双节点）'
+          : '未连接（可手动贴码汇总）';
+      }
+      refreshTeacherPanel();
+    });
+  }
+
+  /* ---- 学生端 ---- */
+  function renderStudentQuiz() {
+    var box = $('#stuQuiz'); if (!box) return;
+    box.innerHTML = '';
+    QUIZ.forEach(function (q, qi) {
+      var card = document.createElement('div');
+      card.className = 'q-card';
+      card.setAttribute('data-q', qi);
+      var opts = q.opts.map(function (o, i) {
+        return '<label class="q-opt" data-q="' + qi + '" data-o="' + i + '"><span class="k">' + ANS_LETTER[i] + '</span><span>' + o + '</span></label>';
+      }).join('');
+      card.innerHTML = '<div class="qh"><span class="qi">' + (qi + 1) + '</span><span>' + q.stem + '</span></div>' +
+        '<div class="q-opts">' + opts + '</div><div class="q-why" id="why' + qi + '"></div>';
+      box.appendChild(card);
+    });
+    box.addEventListener('click', function (ev) {
+      var opt = ev.target.closest ? ev.target.closest('.q-opt') : null;
+      if (!opt || state.submitted) return;
+      var qi = parseInt(opt.getAttribute('data-q'), 10);
+      var oi = parseInt(opt.getAttribute('data-o'), 10);
+      state.answers[qi] = oi;
+      $$('.q-opt[data-q="' + qi + '"]', box).forEach(function (x) { x.classList.remove('sel'); });
+      opt.classList.add('sel');
+      updateSubmitTip();
+    });
+  }
+  function updateSubmitTip() {
+    var done = state.answers.filter(function (a) { return a >= 0; }).length;
+    var tip = $('#stuTip');
+    if (tip) tip.textContent = '已完成 ' + done + ' / ' + QUIZ.length + ' 题';
+  }
+
+  function submitQuiz() {
+    if (state.submitted) return;
+    var name = ($('#stuName').value || '').trim();
+    var cls = ($('#stuClass').value || '').trim();
+    if (!name) { toast('请先填写姓名'); $('#stuName').focus(); return; }
+    var miss = state.answers.findIndex(function (a) { return a < 0; });
+    if (miss >= 0) { toast('第 ' + (miss + 1) + ' 题还没选'); return; }
+    var btn = $('#btnSubmitQuiz');
+    btn.disabled = true; btn.textContent = '正在提交…';
+    var payload = { n: name, c: cls, a: state.answers, ts: Date.now(), v: 1 };
+    localStorage.setItem('dxsjj_name', name);
+    localStorage.setItem('dxsjj_class', cls);
+    var done = function (ok) {
+      state.submitted = true;
+      btn.textContent = ok ? '已提交' : '重新提交';
+      btn.disabled = false;
+      showResult(payload, ok);
+    };
+    if (!state.topic) { done(false); return; }
+    ntPost(state.topic, payload).then(function () { done(true); })
+      .catch(function () {
+        state.server = ''; localStorage.removeItem(SRV_KEY);
+        return ntPost(state.topic, payload).then(function () { done(true); }).catch(function () { done(false); });
+      });
+  }
+
+  function showResult(payload, ok) {
+    var score = 0;
+    QUIZ.forEach(function (q, i) { if (payload.a[i] === q.ans) score++; });
+    $('#stuTip').textContent = '';
+    var card = $('#stuResult');
+    card.style.display = 'block';
+    var code = b64enc(JSON.stringify(payload));
+    var html = '<div class="stu-card"><div class="result-hero">' +
+      '<div class="small muted">你的成绩</div>' +
+      '<div class="result-score">' + score + ' / ' + QUIZ.length + '</div>' +
+      '<div class="small muted">' + (score === QUIZ.length ? '全对！可以给同学讲一讲你的判断依据。' : '看看下面的解析，回到课件对应小节再看一遍。') + '</div>' +
+      '</div>';
+    html += '<div class="inline-note" style="margin-top:12px"><span>▸</span><div>' +
+      (ok ? '答案已提交给老师，老师端会实时出现你的成绩。' : '网络通道暂时不通：请把下面的<b>提交码</b>发给老师，老师可以在看板里贴码汇总。') +
+      '</div></div>';
+    html += ok
+      ? '<details style="margin-top:10px"><summary class="small muted" style="cursor:pointer">提交码（备用，网络异常时可发给老师）</summary><div class="subcode">' + code + '</div></details></div>'
+      : '<div class="subcode">' + code + '</div></div>';
+    QUIZ.forEach(function (q, i) {
+      var pick = payload.a[i];
+      var cls2 = pick === q.ans ? 'right' : 'wrong';
+      html += '<div class="q-card"><div class="qh"><span class="qi">' + (i + 1) + '</span><span>' + q.stem + '</span></div>' +
+        '<div class="q-opts">' + q.opts.map(function (o, oi) {
+          var c = 'q-opt';
+          if (oi === q.ans) c += ' right';
+          else if (oi === pick) c += ' wrong';
+          return '<div class="' + c + '"><span class="k">' + ANS_LETTER[oi] + '</span><span>' + o + '</span></div>';
+        }).join('') + '</div>' +
+        '<div class="q-why on"><b>' + (pick === q.ans ? '答对了。' : '正确答案：' + ANS_LETTER[q.ans] + '。') + '</b>' +
+        q.why[pick] + (pick !== q.ans ? '　（' + q.why[q.ans] + '）' : '') + '</div></div>';
+    });
+    card.innerHTML = html;
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function enterStudent(topic) {
+    state.mode = 'student';
+    state.topic = topic || state.topic;
+    document.body.classList.add('student');
+    $('#stuSub').textContent = '共 ' + QUIZ.length + ' 题 · 提交后立即看到批改与解析' + (state.topic ? '　课堂码：' + state.topic : '');
+    $('#stuName').value = localStorage.getItem('dxsjj_name') || '';
+    $('#stuClass').value = localStorage.getItem('dxsjj_class') || '';
+    renderStudentQuiz();
+    updateSubmitTip();
+  }
+
+  /* ---- 看板开关 ---- */
+  var syncTimer = null;
+  function startSync() {
+    if (syncTimer) return;
+    syncTimer = setInterval(function () {
+      if (!$('#dash').classList.contains('on') || !state.topic) return;
+      ntHistory(state.topic).then(function (msgs) {
+        var added = 0;
+        msgs.forEach(function (m) { if (ingest(m)) added++; });
+        if (added) refreshDash();
+      }).catch(function () {});
+    }, 45000);
+  }
+  function openDash() {
+    var d = $('#dash'); if (!d) return;
+    d.classList.add('on');
+    refreshDash();
+    startSync();
+    if (state.topic) connectChannel();
+  }
+
+  function exportCsv() {
+    var a = analytics();
+    if (!a.n) { toast('还没有提交'); return; }
+    var rows = [['姓名', '班级', '得分', '正确率', '提交时间'].concat(QUIZ.map(function (q, i) { return '第' + (i + 1) + '题'; })).join(',')];
+    a.arr.forEach(function (s) {
+      var line = [s.n, s.c, s.score + '/' + QUIZ.length, Math.round(s.score / QUIZ.length * 100) + '%', fmtTime(s.ts)]
+        .concat(s.a.map(function (p) { return ANS_LETTER[p]; })).join(',');
+      rows.push(line);
+    });
+    var blob = new Blob(['\ufeff' + rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob), aEl = document.createElement('a');
+    aEl.href = url; aEl.download = '课堂练习结果_' + state.topic + '.csv';
+    aEl.click();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+    toast('已导出 CSV');
+  }
+
+  /* ---- 事件绑定 ---- */
+  var bs = $('#btnStartClass'); if (bs) bs.addEventListener('click', startClass);
+  var bo = $('#btnOpenDash'); if (bo) bo.addEventListener('click', openDash);
+  var bot = $('#btnDashTop'); if (bot) bot.addEventListener('click', openDash);
+  var bc = $('#btnCloseDash'); if (bc) bc.addEventListener('click', function () { $('#dash').classList.remove('on'); });
+  var bg = $('#btnGoPractice');
+  if (bg) bg.addEventListener('click', function () {
+    var el = document.getElementById('s7');
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 76, behavior: 'smooth' });
+    if (!state.topic) startClass();
+  });
+  var bcl = $('#btnCopyLink');
+  if (bcl) bcl.addEventListener('click', function () {
+    var v = studentLink();
+    var ok = function () { toast('链接已复制'); };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(v).then(ok).catch(function () { fallbackCopy(v); ok(); }); }
+    else { fallbackCopy(v); ok(); }
+  });
+  function fallbackCopy(t) {
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+  }
+  var be = $('#btnExport'); if (be) be.addEventListener('click', exportCsv);
+  var br = $('#btnResetClass');
+  if (br) br.addEventListener('click', function () {
+    if (!confirm('换新课堂码后，之前的提交不会出现在新课堂里。继续？')) return;
+    state.subs = {};
+    startClass();
+  });
+  var bp = $('#btnPasteImport');
+  if (bp) bp.addEventListener('click', function () {
+    var txt = ($('#pasteCodes').value || '').trim();
+    if (!txt) { toast('先粘贴提交码'); return; }
+    var ok = 0;
+    txt.split(/\s+/).forEach(function (t) {
+      var o = b64dec(t);
+      if (o && o.a) {
+        var key = 'manual|' + (o.n || '') + '|' + (o.ts || '');
+        if (!state.subs[key]) {
+          var score = 0;
+          for (var i = 0; i < QUIZ.length; i++) if (o.a[i] === QUIZ[i].ans) score++;
+          state.subs[key] = { id: key, n: o.n || '匿名', c: o.c || '', a: o.a, ts: o.ts || Date.now(), score: score };
+          ok++;
+        }
+      }
+    });
+    refreshDash();
+    toast(ok ? '已导入 ' + ok + ' 条' : '没有识别到有效的提交码');
+    $('#pasteCodes').value = '';
+  });
+  var bsq = $('#btnSubmitQuiz'); if (bsq) bsq.addEventListener('click', submitQuiz);
+  var dash = $('#dash');
+  if (dash) dash.addEventListener('click', function (ev) { if (ev.target === dash) dash.classList.remove('on'); });
+
+  /* ---- 入口路由 ---- */
+  function route() {
+    var h = location.hash || '';
+    if (h.indexOf('#practice') === 0) {
+      var m = h.match(/[?&]t=([a-z0-9]+)/i);
+      enterStudent(m ? m[1] : '');
+      window.scrollTo(0, 0);
+    } else {
+      document.body.classList.remove('student');
+      if (state.topic) { renderQr(); refreshTeacherPanel(); renderQPreview(); connectChannel(); }
+    }
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+
+</script>
+</body>
+</html>
