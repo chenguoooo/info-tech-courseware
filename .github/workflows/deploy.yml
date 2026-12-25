@@ -32,11 +32,36 @@ jobs:
           git add -A
           git commit -m "publish ${{ github.run_id }} [skip ci]" || echo "nothing to commit"
           git push
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
+      - name: 诊断并启用 Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        continue-on-error: true
+        run: |
+          {
+            echo "=== status before ==="
+            gh api "repos/${{ github.repository }}/pages" 2>&1 || true
+            echo "=== enable POST ==="
+            gh api -X POST "repos/${{ github.repository }}/pages" -f build_type=workflow 2>&1 || true
+            echo "=== enable PUT ==="
+            gh api -X PUT "repos/${{ github.repository }}/pages" -f build_type=workflow 2>&1 || true
+            echo "=== status after ==="
+            gh api "repos/${{ github.repository }}/pages" 2>&1 || true
+            echo "=== whoami ==="
+            gh api user 2>&1 | head -c 200 || true
+          } | tee pages-debug.txt
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+
       - id: deploy
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: 回写诊断信息
+        if: always()
+        run: |
+          echo "deploy outcome: ${{ steps.deploy.outcome }}" >> pages-debug.txt
+          git add -A
+          git commit -m "debug ${{ github.run_id }} [skip ci]" || echo "nothing to commit"
+          git push || true
