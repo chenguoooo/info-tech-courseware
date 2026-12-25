@@ -1,0 +1,55 @@
+name: 发布课件到 Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      src_url:
+        description: 课件 HTML 的临时下载地址
+        required: true
+      dest:
+        description: 仓库内目标路径
+        required: true
+        default: docs/index.html
+      commit_msg:
+        description: 提交说明
+        required: false
+        default: 更新课件
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 下载课件 HTML
+        run: |
+          set -e
+          mkdir -p "$(dirname "${{ inputs.dest }}")"
+          curl -fsSL --retry 3 "${{ inputs.src_url }}" -o "${{ inputs.dest }}"
+          ls -lh "${{ inputs.dest }}"
+      - name: 提交到仓库
+        run: |
+          git config user.name "courseware-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "${{ inputs.commit_msg }}" || echo "no change"
+          git push
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4
